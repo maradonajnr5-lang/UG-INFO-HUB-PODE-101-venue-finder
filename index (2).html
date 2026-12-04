@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UG INFO HUB – PODE101 Examination Venue Finder</title>
+<meta name="theme-color" content="#0b2a5b">
+<style>
+:root{--blue:#0b2a5b;--blue2:#15408a;--gold:#c9a227;--gold2:#e6c65a;--bg:#f3f5fa;--ink:#16213a;--mut:#5b6685;--card:#fff;--warn:#fff7e0;--warnb:#e0b43a;--err:#b3261e}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(160deg,var(--blue),var(--blue2));color:#fff;text-align:center;padding:36px 18px 70px;border-bottom:4px solid var(--gold)}
+.uni{letter-spacing:.28em;font-size:.8rem;color:var(--gold2);font-weight:700}
+h1{margin:10px 0 8px;font-size:clamp(1.35rem,5vw,2.2rem);letter-spacing:.04em;line-height:1.2}
+.sub{margin:0 auto;max-width:520px;opacity:.9;font-size:1rem}
+main{flex:1;width:100%;max-width:720px;margin:-44px auto 30px;padding:0 14px}
+.panel{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(11,42,91,.15)}
+input{width:100%;font-size:1.1rem;padding:16px;border:2px solid #cfd6e6;border-radius:12px;text-align:center;letter-spacing:.08em;font-weight:600;color:var(--blue);outline:none;transition:.2s}
+input::placeholder{letter-spacing:.04em;font-size:.9rem;font-weight:600;color:#8a93ad}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.2)}
+.seg{display:flex;gap:10px;margin-bottom:12px}.seg button{border:2px solid #cfd6e6;background:#fff;color:var(--blue);padding:13px 6px;font-size:.9rem}.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:inset 0 -4px 0 var(--gold)}.lbl{font-size:.7rem;letter-spacing:.14em;color:var(--mut);font-weight:700;margin-bottom:8px;text-align:center}
+.row{display:flex;gap:10px;margin-top:12px}
+button{flex:1;font:inherit;font-weight:700;border:0;border-radius:12px;padding:15px;cursor:pointer;transition:.2s;letter-spacing:.05em}
+#go{background:var(--gold);color:var(--blue)}#go:hover{background:var(--gold2);transform:translateY(-1px)}
+#clr{background:#e8ecf5;color:var(--blue)}#clr:hover{background:#dbe1ef}
+button:disabled{opacity:.6;cursor:wait}
+.err{display:none;margin-top:12px;color:var(--err);background:#fdecea;border-radius:10px;padding:12px;font-weight:600;text-align:center}
+.load{display:none;text-align:center;padding:30px}
+.spin{width:42px;height:42px;border:4px solid #dfe5f3;border-top-color:var(--gold);border-radius:50%;margin:0 auto 10px;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#out{margin-top:18px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(11,42,91,.15);animation:up .45s ease;margin-bottom:16px}
+.campus{padding:16px;text-align:center;font-weight:800;letter-spacing:.14em;font-size:1.25rem}
+.campus small{display:block;font-size:.7rem;letter-spacing:.2em;opacity:.8;margin-bottom:2px}
+.main{background:var(--blue);color:#fff;border-bottom:4px solid var(--gold)}
+.city{background:var(--gold);color:var(--blue);border-bottom:4px solid var(--blue)}
+.unk{background:#6b7390;color:#fff}
+.body{padding:18px}
+.big{background:#f3f6fd;border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.big label,.kv label{display:block;font-size:.7rem;letter-spacing:.14em;color:var(--mut);font-weight:700}
+.big b{font-size:1.3rem;color:var(--blue);display:block;margin-top:3px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.kv b{display:block;margin-top:2px;overflow-wrap:anywhere}.kv.w{grid-column:1/-1}
+.note{background:var(--warn);border:1px solid var(--warnb);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.88rem}
+.nf{background:#fff;border-radius:16px;padding:22px;text-align:center;color:var(--err);font-weight:600;animation:up .4s;box-shadow:0 10px 30px rgba(11,42,91,.12)}
+footer{background:var(--blue);color:#fff;text-align:center;padding:22px 14px;border-top:4px solid var(--gold)}
+footer b{display:block;letter-spacing:.2em;color:var(--gold2);font-size:.95rem}footer span{font-size:.75rem;letter-spacing:.14em;opacity:.85}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.row{flex-direction:column-reverse}}
+</style>
+</head>
+<body>
+<header>
+<div class="uni">UNIVERSITY OF GHANA</div>
+<h1>PODE101 EXAMINATION VENUE FINDER</h1>
+<p class="sub">Find your examination venue, batch and time using your student index number.</p>
+</header>
+<main>
+<div class="panel">
+<div class="lbl">SELECT YOUR CAMPUS</div><div class="seg"><button id="cMain" type="button">MAIN CAMPUS</button><button id="cCity" type="button">CITY CAMPUS</button></div>
+<input id="idx" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="ENTER YOUR STUDENT INDEX NUMBER" aria-label="Student index number">
+<div class="row"><button id="go">SEARCH</button><button id="clr">CLEAR SEARCH</button></div>
+<div class="err" id="err" role="alert"></div>
+</div>
+<div class="load" id="load"><div class="spin"></div>Searching examination records…</div>
+<div id="out"></div>
+</main>
+<footer><b>POWERED BY UG INFO HUB</b><span>UNIVERSITY OF GHANA STUDENT INFORMATION HUB</span></footer>
+<script>
+const COURSE={code:"PODE101",title:"Introduction to Professional Development"};
+const DATA=[
+{"row":2,"centre":"UGITD/UGCS LAB CENTRE","hall":"UGITD Lab 3 - Main","campus":"City","batch":null,"code":"PODE101","start":22478371,"end":22549522,"time":"12:30","date":"2026-12-06"},
+{"row":3,"centre":"UGITD/UGCS LAB CENTRE","hall":"UGITD Lab 4A","campus":"City","batch":null,"code":"PODE101","start":22550331,"end":22566418,"time":"12:30","date":"2026-12-06"},
+{"row":4,"centre":"UGITD/UGCS LAB CENTRE","hall":"UGITD Lab 4B","campus":"City","batch":null,"code":"PODE101","start":22566703,"end":22581838,"time":"12:30","date":"2026-12-06"},
+{"row":5,"centre":"BALME LAB CENTRE","hall":"Balme-Knowledge Commons","campus":"City","batch":null,"code":"PODE101","start":22582314,"end":22583581,"time":"12:30","date":"2026-12-06"},
+{"row":6,"centre":"BALME LAB CENTRE","hall":"Balme-Knowledge Commons","campus":"Main","batch":"1","code":"PODE101","start":22263287,"end":22540686,"time":"12:30","date":"2026-12-06"},
+{"row":7,"centre":"BALME LAB CENTRE","hall":"Balme-IAC Training Lab","campus":"Main","batch":"1","code":"PODE101","start":22540759,"end":22543336,"time":"12:30","date":"2026-12-06"},
+{"row":8,"centre":"GIS LAB CENTRE","hall":"Dep't of Geography & Resource","campus":"Main","batch":"1","code":"PODE101","start":22543343,"end":22547532,"time":"12:30","date":"2026-12-06"},
+{"row":9,"centre":"DEPT'T OF INFORMATION STUDIES LAB CENTRE","hall":"Dept. of Information Studies - Lab 1","campus":"Main","batch":"1","code":"PODE101","start":22547584,"end":22549210,"time":"12:30","date":"2026-12-06"},
+{"row":10,"centre":"DEPT'T OF INFORMATION STUDIES LAB CENTRE","hall":"Dept. of Information Studies - Lab 2","campus":"Main","batch":"1","code":"PODE101","start":22582529,"end":22550235,"time":"12:30","date":"2026-12-06"},
+{"row":11,"centre":"DEPT'T OF INFORMATION STUDIES LAB CENTRE","hall":"J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","campus":"Main","batch":"1","code":"PODE101","start":22550299,"end":22552211,"time":"12:30","date":"2026-12-06"},
+{"row":12,"centre":"COE/SCDE LAB CENTRE","hall":"CoE-SCDE Lab","campus":"Main","batch":"1","code":"PODE101","start":22552236,"end":22553669,"time":"12:30","date":"2026-12-06"},
+{"row":13,"centre":"COE/SCDE LAB CENTRE","hall":"School of Communication Studies","campus":"Main","batch":"1","code":"PODE101","start":22553670,"end":22555603,"time":"12:30","date":"2026-12-06"},
+{"row":14,"centre":"AKUAFO HALL LAB","hall":"Akuafo Hall Lab","campus":"Main","batch":"1","code":"PODE101","start":22555640,"end":22557384,"time":"12:30","date":"2026-12-06"},
+{"row":15,"centre":"UGITD/UGCS LAB CENTRE","hall":"UGITD Lab 3 - Main","campus":"Main","batch":"2","code":"PODE101","start":22557592,"end":22566384,"time":"13:30","date":"2026-12-06"},
+{"row":16,"centre":"UGITD/UGCS LAB CENTRE","hall":"UGITD Lab 4A","campus":"Main","batch":"2","code":"PODE101","start":22566403,"end":22569181,"time":"13:30","date":"2026-12-06"},
+{"row":17,"centre":"UGITD/UGCS LAB CENTRE","hall":"UGITD Lab 4B","campus":"Main","batch":"2","code":"PODE101","start":22569221,"end":22571850,"time":"13:30","date":"2026-12-06"},
+{"row":18,"centre":"BALME LAB CENTRE","hall":"Balme-Knowledge Commons","campus":"Main","batch":"2","code":"PODE101","start":22571852,"end":22578690,"time":"13:30","date":"2026-12-06"},
+{"row":19,"centre":"BALME LAB CENTRE","hall":"Balme-IAC Training Lab","campus":"Main","batch":"2","code":"PODE101","start":22578697,"end":22579703,"time":"13:30","date":"2026-12-06"},
+{"row":20,"centre":"GIS LAB CENTRE","hall":"Dep't of Geography & Resource","campus":"Main","batch":"2","code":"PODE101","start":22579753,"end":22581163,"time":"13:30","date":"2026-12-06"},
+{"row":21,"centre":"DEPT'T OF INFORMATION STUDIES LAB CENTRE","hall":"Dept. of Information Studies - Lab 1","campus":"Main","batch":"2","code":"PODE101","start":22581196,"end":22581854,"time":"13:30","date":"2026-12-06"},
+{"row":22,"centre":"DEPT'T OF INFORMATION STUDIES LAB CENTRE","hall":"Dept. of Information Studies - Lab 2","campus":"Main","batch":"2","code":"PODE101","start":22581862,"end":22582522,"time":"13:30","date":"2026-12-06"},
+{"row":23,"centre":"DEPT'T OF INFORMATION STUDIES LAB CENTRE","hall":"J. R. A ICT Centre Next to Kofi Dra Conf. Centre (Behind Psyc. Dept)","campus":null,"batch":null,"code":"PODE101","start":22582529,"end":22583106,"time":"13:30","date":"2026-12-06"},
+{"row":24,"centre":"COE/SCDE LAB CENTRE","hall":"CoE-SCDE Lab","campus":"Main","batch":null,"code":"PODE101","start":22583184,"end":22583688,"time":"13:30","date":"2026-12-06"},
+{"row":25,"centre":"COE/SCDE LAB CENTRE","hall":"School of Communication Studies","campus":"Main","batch":null,"code":"PODE101","start":22583716,"end":22584262,"time":"13:30","date":"2026-12-06"}];
+const valid=DATA.filter(r=>r.start<=r.end);
+function validate(v){const s=String(v).replace(/\s+/g,"");
+ if(!s)return{ok:false,msg:"Please enter your student index number."};
+ if(!/^\d+$/.test(s))return{ok:false,msg:"Index number must contain digits only."};
+ if(s.length!==8)return{ok:false,msg:"Index number must be 8 digits long."};
+ return{ok:true,val:s};}
+function findRecords(n,campus){n=Number(n);return valid.filter(r=>r.campus===campus&&n>=r.start&&n<=r.end);}
+function fmtTime(t){const[h,m]=t.split(":").map(Number);return(h%12||12)+":"+String(m).padStart(2,"0")+" "+(h<12?"AM":"PM");}
+function fmtDate(d){return new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});}
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function card(r,idx){
+ const cls=r.campus==="Main"?"main":r.campus==="City"?"city":"unk",lab=r.campus?r.campus.toUpperCase()+" CAMPUS":"CAMPUS NOT SPECIFIED";
+ return `<div class="card"><div class="campus ${cls}"><small>CAMPUS</small>${lab}</div><div class="body">
+ <div class="big"><label>EXAMINATION VENUE</label><b>${esc(r.hall)}</b></div>
+ <div class="big"><label>EXAMINATION TIME</label><b>${fmtTime(r.time)}</b></div>
+ <div class="grid">
+ <div class="kv"><label>COURSE</label><b>${r.code}</b></div>
+ <div class="kv"><label>INDEX NUMBER</label><b>${idx}</b></div>
+ <div class="kv w"><label>COURSE TITLE</label><b>${COURSE.title}</b></div>
+ <div class="kv w"><label>EXAMINATION CENTRE</label><b>${esc(r.centre)}</b></div>
+ ${r.batch?`<div class="kv"><label>BATCH</label><b>Batch ${esc(r.batch)}</b></div>`:""}
+ <div class="kv${r.batch?"":" w"}"><label>EXAMINATION DATE</label><b>${fmtDate(r.date)}</b></div></div>
+</div></div>`;}
+function show(html){$("out").innerHTML=html;}
+let campus=null;
+function pick(c){campus=c;$("cMain").classList.toggle("on",c==="Main");$("cCity").classList.toggle("on",c==="City");$("err").style.display="none";}
+$("cMain").onclick=()=>pick("Main");$("cCity").onclick=()=>pick("City");
+function reset(){campus=null;pick(null);$("idx").value="";$("err").style.display="none";$("load").style.display="none";show("");$("idx").focus();}
+function search(){
+ const v=validate($("idx").value),e=$("err");e.style.display="none";show("");
+ if(!campus){e.textContent="Please select your campus (Main Campus or City Campus).";e.style.display="block";return;}
+ if(!v.ok){e.textContent=v.msg;e.style.display="block";return;}
+ $("go").disabled=true;$("load").style.display="block";
+ setTimeout(()=>{$("load").style.display="none";$("go").disabled=false;
+  const m=findRecords(v.val,campus);
+  if(!m.length)show('<div class="nf">Sorry, no examination record was found for this index number. Please check your index number and try again.</div>');
+  else if(m.length===1)show(card(m[0],v.val)+'<button id="again" style="width:100%;background:var(--blue);color:#fff">SEARCH AGAIN</button>');
+  else show('<div class="note" style="margin-bottom:14px"><b>Needs confirmation.</b> Your index number matches '+m.length+' venues, so we cannot show a single venue safely. Please confirm with the Exams Office. Matching records:</div>'+m.map(r=>card(r,v.val)).join("")+'<button id="again" style="width:100%;background:var(--blue);color:#fff">SEARCH AGAIN</button>');
+  const a=$("again");if(a)a.onclick=reset;
+  $("out").scrollIntoView({behavior:"smooth",block:"start"});},650);}
+$("go").onclick=search;$("clr").onclick=reset;
+$("idx").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
+$("idx").addEventListener("input",()=>$("err").style.display="none");
+</script>
+</body>
+</html>
